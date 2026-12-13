@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Registration</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef3ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .box {
+            background: white;
+            padding: 35px;
+            width: 320px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #ccd5e5;
+        }
+
+        h1 {
+            color: #102c66;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #2164ed;
+            color: white;
+            border: 0;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #2164ed;
+        }
+
+        .message {
+            color: #b42318;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>Employee Registration</h1>
+    <p>Create your own account.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="/register">
+
+        <input
+            name="full_name"
+            placeholder="Full name"
+            required
+        >
+
+        <input
+            name="username"
+            placeholder="Choose username"
+            required
+        >
+
+        <input
+            name="password"
+            type="password"
+            placeholder="Create password (8+ characters)"
+            minlength="8"
+            required
+        >
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p>
+        Already registered?
+        <a href="/login">Login</a>
+    </p>
+
+</div>
+
+</body>
+</html>
